@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lead Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+```
+.form-container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  width: 320px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.success {
+  color: green;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.error {
+  color: red;
+  margin-top: 10px;
+  text-align: center;
+}
+```
+
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Get Started</h2>
+
+  <form id="leadForm">
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required />
+
+```
+<select id="interest" required>
+  <option value="">Select Interest</option>
+  <option value="Web Development">Web Development</option>
+  <option value="Digital Marketing">Digital Marketing</option>
+  <option value="Automation Services">Automation Services</option>
+</select>
+
+<button type="submit">Submit</button>
+```
+
+  </form>
+
+  <div id="message"></div>
+</div>
+
+<script>
+  const form = document.getElementById("leadForm");
+  const message = document.getElementById("message");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = {
+      name: document.getElementById("name").value,
+      phone: document.getElementById("phone").value,
+      interest: document.getElementById("interest").value
+    };
+
+    try {
+      const res = await fetch("https://hook.eu1.make.com/q77bnkwf0hh9ml6e7h4f8su7t0wy5qw6", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        message.innerHTML = "<div class='success'>Submitted successfully!</div>";
+        form.reset();
+      } else {
+        message.innerHTML = "<div class='error'>Something went wrong</div>";
+      }
+
+    } catch (err) {
+      message.innerHTML = "<div class='error'>Server error</div>";
+    }
+  });
+</script>
+
+</body>
+</html>
